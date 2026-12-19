@@ -6,6 +6,15 @@
 
 Aplikasi monitoring kepatuhan pembayaran PKB kendaraan ASN (Pemprov Kaltim & Pemkot Samarinda), dikelompokkan per OPD.
 
+> Lihat juga: [Arsitektur](docs/ARCHITECTURE.md) · [Keamanan](SECURITY.md)
+
+## Kenapa memakai data demo?
+Aplikasi ini dipakai untuk pekerjaan nyata di instansi pemerintah dan mengolah data wajib pajak yang **bersifat rahasia** (UU Perpajakan & UU Pelindungan Data Pribadi). Karena itu repositori publik ini adalah **versi demo**:
+- Seluruh nama, alamat, nomor telepon, nomor polisi, NIP, dan nominal adalah **data sintetis** yang dibangkitkan program, bukan data asli yang disamarkan.
+- Angka agregat diacak/diskalakan sehingga tidak mencerminkan penerimaan pajak sebenarnya.
+- URL server, API key, token, kop surat resmi, logo instansi, dan kontak petugas **dihapus**.
+- Kode program, logika bisnis, struktur basis data, dan alur kerja **sama dengan versi produksi**.
+
 ## Sorotan teknis
 - **Status kepatuhan live** lewat SQL view (bukan kolom statis), trigger opsen 66% dan mutasi OPD otomatis.
 - **Keamanan berlapis**: middleware Next.js + Row Level Security Supabase; kunci `service_role` hanya dipakai di server.
