@@ -1,22 +1,22 @@
-# Arsitektur — SPJT Kendaraan ASN
+# Architecture: SPJT Kendaraan ASN
 
 ```mermaid
 flowchart LR
-  PUB[Publik] -->|read-only| NX
+  PUB[Public] -->|read-only| NX
   ADM[Admin] -->|login| NX[Next.js 14<br/>App Router · Tailwind]
-  NX -->|middleware: cek sesi| NX
+  NX -->|middleware: session check| NX
   NX -->|anon key + JWT| SB[Supabase API]
-  NX -->|API route, service_role di server| SB
-  SB --> DB[(PostgreSQL<br/>opd · kendaraan · transaksi<br/>view kepatuhan · trigger opsen)]
+  NX -->|API route, service_role on server| SB
+  SB --> DB[(PostgreSQL<br/>opd · kendaraan · transaksi<br/>compliance views · opsen trigger)]
   DB -->|RLS| SB
-  NX -->|API route| DOCX[Surat SPJT .docx]
+  NX -->|API route| DOCX[SPJT letter .docx]
   XL[Excel master/transaksi] -->|upload| NX
 ```
 
-| Lapisan | Folder |
+| Layer | Folder |
 |---|---|
-| Halaman (frontend) | `app/`, `components/` |
-| API server (impor, ekspor, generate surat) | `app/api/` |
-| Akses data & helper | `lib/` |
-| Database: skema, view, trigger, RLS, seed demo | `supabase/` |
-| Proteksi rute | `middleware.ts` |
+| Pages (frontend) | `app/`, `components/` |
+| Server API (import, export, letter generation) | `app/api/` |
+| Data access and helpers | `lib/` |
+| Database: schema, views, triggers, RLS, demo seed | `supabase/` |
+| Route protection | `middleware.ts` |
